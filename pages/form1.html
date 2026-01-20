@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire légende dynamique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<style>
+    body{
+    font-family: Arial, sans-serif;
+    background: #eef1f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.formulaire{
+    background: #fff;
+    padding: 30px;
+    width: 320px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Structure champ */
+fieldset{
+    position: relative;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    margin-bottom: 25px;
+    padding: 8px 10px 12px;
+}
+
+/* Légende cachée */
+legend{
+    opacity: 0;
+    visibility: hidden;
+    font-size: 13px;
+    color: #007bff;
+    padding: 0 6px;
+    transition: 0.3s ease;
+}
+
+/* Champ */
+input{
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    padding: 10px 5px;
+}
+
+/* Quand focus ou champ rempli → légende visible */
+fieldset:focus-within legend,
+input:valid + legend{
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Bordure active */
+fieldset:focus-within{
+    border-color: #007bff;
+}
+
+/* Bouton */
+button{
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #007bff;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+</style>
+<form class="formulaire">
+
+    <fieldset>
+        <legend>Nom</legend>
+        <input type="text" required>
+    </fieldset>
+
+    <fieldset>
+        <legend>Prénom</legend>
+        <input type="text" required>
+    </fieldset>
+
+    <fieldset>
+        <legend>Email</legend>
+        <input type="email" required>
+    </fieldset>
+
+    <fieldset>
+        <legend>Numéro</legend>
+        <input type="tel" required>
+    </fieldset>
+
+    <button type="submit">Envoyer</button>
+
+</form>
+
+</body>
+</html>

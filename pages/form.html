@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire personnalisé</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<style>
+    body{
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.formulaire{
+    background: #fff;
+    padding: 30px;
+    width: 320px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.formulaire h2{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.champ{
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.champ input{
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+}
+
+.champ label{
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    color: #777;
+    font-size: 14px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: 0.3s;
+    background: #fff;
+    padding: 0 5px;
+}
+
+/* Quand on clique ou quand le champ est rempli */
+.champ input:focus + label,
+.champ input:valid + label{
+    top: -8px;
+    font-size: 12px;
+    color: #007bff;
+}
+
+button{
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #007bff;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #0056b3;
+}
+
+</style>
+<form class="formulaire">
+    <h2>Inscription</h2>
+
+    <div class="champ">
+        <input type="text" name="nom" required>
+        <label>Nom</label>
+    </div>
+
+    <div class="champ">
+        <input type="text" name="prenom" required>
+        <label>Prénom</label>
+    </div>
+
+    <div class="champ">
+        <input type="email" name="email" required>
+        <label>Email</label>
+    </div>
+
+    <div class="champ">
+        <input type="tel" name="numero" required>
+        <label>Numéro</label>
+    </div>
+
+    <button type="submit">Envoyer</button>
+</form>
+
+</body>
+</html>
