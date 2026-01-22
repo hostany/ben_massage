@@ -5,7 +5,7 @@ include_once('../security/config_tr.php');
 
 if(isset($_POST['send_reserv'])){
 
-$id =($_GET['mas']) ;
+$id =($_GET['mas']) ; 
 // stoker dans une nouvelle variable l'information recupérée par post
 $date_r =($_POST['date_r']) ;
 $id_mas =($_POST['id_mas']) ;
